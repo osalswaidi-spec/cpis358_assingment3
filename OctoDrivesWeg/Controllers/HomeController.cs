@@ -13,8 +13,26 @@ namespace OctoDrivesWeg.Controllers
             _logger = logger;
         }
 
+        private void SetCookies(string cookieName, string cookieValue)
+        {
+            CookieOptions options = new CookieOptions
+            {
+                Expires = DateTime.Now.AddDays(15),
+                HttpOnly = true,
+                Secure = true,
+                SameSite = SameSiteMode.Strict
+            };
+
+            Response.Cookies.Append(cookieName, cookieValue, options);
+        }
+
         public IActionResult Index()
         {
+            SetCookies("VisitorName", "Guest");
+
+            string browser = Request.Headers["User-Agent"].ToString();
+            SetCookies("BrowserInfo", browser);
+            
             return View();
         }
 
@@ -24,6 +42,26 @@ namespace OctoDrivesWeg.Controllers
         }
 
         public IActionResult Login()
+        {
+            return View();
+        }
+
+        [HttpPost]
+        public IActionResult ProcessLogin(string email, string? remember)
+        {
+            if (remember == "on")
+            {
+                SetCookies("RememberEmail", email);
+            }
+            else
+            {
+                Response.Cookies.Delete("RememberEmail");
+            }
+
+            return RedirectToAction("Account");
+        }
+
+        public IActionResult Account()
         {
             return View();
         }
