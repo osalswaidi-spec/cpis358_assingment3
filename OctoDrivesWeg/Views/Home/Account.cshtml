@@ -1,0 +1,31 @@
+@{
+    var cookies = Context.Request.Cookies;
+}
+
+<div class="container">
+    <h1 class="mt-5">Account Information</h1>
+
+    <div class="card mt-3">
+        <div class="card-body">
+            <h5 class="card-title">Cookie Values</h5>
+
+            <ul>
+                @foreach (var c in cookies)
+                {
+                    if (c.Key == "VisitorName" ||
+                        c.Key == "BrowserInfo" ||
+                        c.Key == "RememberEmail")
+                    {
+                        <li>@c.Key : @c.Value</li>
+                    }
+                }
+            </ul>
+        </div>
+    </div>
+
+    <p class="mt-3">
+        <a asp-controller="Home" asp-action="Index">
+            Back to Home
+        </a>
+    </p>
+</div>
