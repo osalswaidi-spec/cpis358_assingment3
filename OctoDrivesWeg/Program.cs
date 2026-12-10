@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using OctoDrivesWeg.Data;
@@ -7,6 +8,22 @@ builder.Services.AddDbContext<OctoDrivesContext>(options =>
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+
+builder.Services.AddIdentity<IdentityUser, IdentityRole>(options =>
+{
+    options.SignIn.RequireConfirmedAccount = false;
+    options.User.RequireUniqueEmail = true;
+})
+.AddEntityFrameworkStores<OctoDrivesContext>()
+.AddDefaultTokenProviders();
+
+// Configure the authentication cookie.
+builder.Services.ConfigureApplicationCookie(options =>
+{
+    options.LoginPath = "/Home/Login";
+    options.AccessDeniedPath = "/Home/Login";
+    options.ExpireTimeSpan = TimeSpan.FromMinutes(30);
+});
 
 builder.Services.AddDistributedMemoryCache();
 
@@ -32,6 +49,8 @@ app.UseHttpsRedirection();
 app.UseStaticFiles();
 
 app.UseRouting();
+
+app.UseAuthentication();
 
 app.UseAuthorization();
 

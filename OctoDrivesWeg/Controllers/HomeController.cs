@@ -1,4 +1,6 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
 using OctoDrivesWeg.Models;
 using System.Diagnostics;
 
@@ -7,10 +9,17 @@ namespace OctoDrivesWeg.Controllers
     public class HomeController : Controller
     {
         private readonly ILogger<HomeController> _logger;
+        private readonly UserManager<IdentityUser> _userManager;
+        private readonly SignInManager<IdentityUser> _signInManager;
 
-        public HomeController(ILogger<HomeController> logger)
+        public HomeController(
+            ILogger<HomeController> logger,
+            UserManager<IdentityUser> userManager,
+            SignInManager<IdentityUser> signInManager)
         {
             _logger = logger;
+            _userManager = userManager;
+            _signInManager = signInManager;
         }
 
         private void SetCookies(string cookieName, string cookieValue)
@@ -23,7 +32,8 @@ namespace OctoDrivesWeg.Controllers
                 SameSite = SameSiteMode.Strict
             };
 
-            Response.Cookies.Append(cookieName, cookieValue, options);
+            Response.Cookies.Append(
+                cookieName, cookieValue, options);
         }
 
         private void SetSession(string key, string value)
@@ -38,11 +48,22 @@ namespace OctoDrivesWeg.Controllers
                 SetSession("id", Guid.NewGuid().ToString());
             }
 
-            SetSession("username", "Guest");
+            if (User.Identity?.IsAuthenticated == true)
+            {
+                string username = User.Identity.Name ?? "Guest";
 
-            SetCookies("VisitorName", "Guest");
+                SetSession("username", username);
+                SetCookies("VisitorName", username);
+            }
+            else
+            {
+                SetSession("username", "Guest");
+                SetCookies("VisitorName", "Guest");
+            }
 
-            string browser = Request.Headers["User-Agent"].ToString();
+            string browser =
+                Request.Headers["User-Agent"].ToString();
+
             SetCookies("BrowserInfo", browser);
 
             return View();
@@ -55,41 +76,136 @@ namespace OctoDrivesWeg.Controllers
 
         public IActionResult Login()
         {
+            if (User.Identity?.IsAuthenticated == true)
+            {
+                return RedirectToAction("Index");
+            }
+
             return View();
         }
 
         [HttpPost]
-        public IActionResult ProcessLogin(string email, string? remember)
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> ProcessLogin(
+            string email, string pwd, string? remember)
         {
-            if (remember == "on")
+            if (string.IsNullOrWhiteSpace(email) ||
+                string.IsNullOrWhiteSpace(pwd))
             {
-                SetCookies("RememberEmail", email);
-            }
-            else
-            {
-                Response.Cookies.Delete("RememberEmail");
+                ViewBag.Error = "Please enter your email and password.";
+                return View("Login");
             }
 
-            return RedirectToAction("Account");
+            var result = await _signInManager.PasswordSignInAsync(
+                email.Trim(),
+                pwd,
+                false,
+                lockoutOnFailure: true);
+
+            if (result.Succeeded)
+            {
+                HttpContext.Session.Clear();
+
+                if (remember == "on")
+                {
+                    SetCookies("RememberEmail", email.Trim());
+                }
+                else
+                {
+                    Response.Cookies.Delete("RememberEmail");
+                }
+
+                return RedirectToAction("Index");
+            }
+
+            ViewBag.Error = "Invalid email or password.";
+            return View("Login");
         }
 
         public IActionResult Account()
         {
-            ViewBag.sessionId = HttpContext.Session.GetString("id");
-            ViewBag.sessionUserName = HttpContext.Session.GetString("username");
+            ViewBag.sessionId =
+                HttpContext.Session.GetString("id");
+
+            ViewBag.sessionUserName =
+                HttpContext.Session.GetString("username");
 
             return View();
         }
 
         public IActionResult Signup()
         {
+            if (User.Identity?.IsAuthenticated == true)
+            {
+                return RedirectToAction("Index");
+            }
+
             return View();
         }
 
         [HttpPost]
-        public string ProcessSignup(string fname, string lname, string email)
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> ProcessSignup(
+            string fname,
+            string lname,
+            string email,
+            string phone,
+            string pwd,
+            string pwd2)
         {
-            return "The data you submit is First name: " + fname + ", Last name: " + lname + ", Email: " + email;
+            if (string.IsNullOrWhiteSpace(fname) ||
+                string.IsNullOrWhiteSpace(lname) ||
+                string.IsNullOrWhiteSpace(email) ||
+                string.IsNullOrWhiteSpace(phone) ||
+                string.IsNullOrWhiteSpace(pwd))
+            {
+                ViewBag.Error = "Please complete the required fields.";
+                return View("Signup");
+            }
+
+            if (pwd != pwd2)
+            {
+                ViewBag.Error = "The two passwords do not match.";
+                return View("Signup");
+            }
+
+            var user = new IdentityUser
+            {
+                UserName = email.Trim(),
+                Email = email.Trim(),
+                PhoneNumber = phone
+            };
+
+            var result = await _userManager.CreateAsync(user, pwd);
+
+            if (result.Succeeded)
+            {
+                return RedirectToAction("Login");
+            }
+
+            string errors = "";
+
+            foreach (var error in result.Errors)
+            {
+                errors += error.Description + " ";
+            }
+
+            ViewBag.Error = errors;
+
+            return View("Signup");
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Logout()
+        {
+            await _signInManager.SignOutAsync();
+
+            HttpContext.Session.Clear();
+
+            SetCookies("VisitorName", "Guest");
+
+            return RedirectToAction("Index");
         }
 
         public IActionResult Privacy()
@@ -97,10 +213,17 @@ namespace OctoDrivesWeg.Controllers
             return View();
         }
 
-        [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
+        [ResponseCache(
+            Duration = 0,
+            Location = ResponseCacheLocation.None,
+            NoStore = true)]
         public IActionResult Error()
         {
-            return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
+            return View(new ErrorViewModel
+            {
+                RequestId = Activity.Current?.Id
+                    ?? HttpContext.TraceIdentifier
+            });
         }
     }
 }
