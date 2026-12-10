@@ -5,6 +5,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="author" content="Osama Alswaidi, Naif Alnajjar">
 <title>OctoDrives - Sign Up</title>
 <link rel="stylesheet" type="text/css" href="/css/style.css">
@@ -85,7 +86,7 @@
 }
     <p style="text-align:center;">Join OctoDrives and book your first test drive today.</p>
 
-    <form name="signupForm" method="post" action="/Home/ProcessSignup" autocomplete="on" onreset="formCleared()">
+        <form name="signupForm" method="post" action="/Home/ProcessSignup" autocomplete="on" onreset="formCleared()" onsubmit="return validateSignup()">
       @Html.AntiForgeryToken()
 
         <p>
@@ -192,7 +193,7 @@
         </p>
 
         <p>
-            <input type="button" value="Create Account" class="btn" onclick="validateSignup()">
+            <input type="submit" value="Create Account" class="btn">
             <input type="reset" value="Clear Form" class="btn gray">
         </p>
 

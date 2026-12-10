@@ -5,6 +5,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="author" content="Osama Alswaidi, Naif Alnajjar">
 <title>OctoDrives - Login</title>
 <link rel="stylesheet" type="text/css" 	href="/css/style.css">
@@ -19,9 +20,7 @@
     {
         <span>Welcome, @User.Identity.Name</span>
 
-        <form method="post"
-              action="/Home/Logout"
-              style="display:inline;">
+        <form method="post" action="/Home/Logout" style="display:inline;">
 
             @Html.AntiForgeryToken()
 
@@ -85,7 +84,7 @@
     </p>
 }
 
-    <form name="loginForm" method="post" action="/Home/ProcessLogin">
+        <form name="loginForm" method="post" action="/Home/ProcessLogin" onsubmit="return validateLogin()">
         @Html.AntiForgeryToken()
 
         <p>
@@ -103,7 +102,7 @@
             <label for="remember" style="display:inline;">Remember my email</label>
         </p>
         <p>
-            <input type="button" value="Login" class="btn" onclick="validateLogin()">
+            <input type="submit" value="Login" class="btn">
             <input type="reset" value="Clear" class="btn gray">
         </p>
         <p style="text-align:center;">

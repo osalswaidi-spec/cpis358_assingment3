@@ -5,6 +5,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="OctoDrives - Smart Test Drive Booking">
 <meta name="keywords" content="OctoDrives, Test Drive, Cars, Booking">
 <meta name="author" content="Osama Alswaidi, Naif Alnajjar">
@@ -187,7 +188,7 @@
             <button type="button" class="btn" onclick="showCar('electric')">Electric</button>
         </p>
         <div id="carBox">
-            <img id="carImg" src="/images/sedan.jpeg" alt="Featured vehicle" width="400" height="200">
+                <img id="carImg" src="/images/sedan.jpg" alt="Featured vehicle" width="400" height="200">
         </div>
         <p>
             <button type="button" class="btn gray" onclick="bigPicture()">Bigger picture</button>
@@ -197,32 +198,50 @@
         <p id="carText">Comfortable and efficient for daily driving.</p>
     </section>
 
-    <article class="card" id="about">
-        <h2>About The Project</h2>
-        <p id="aboutText"><strong>OctoDrives</strong> is a smart web platform that turns the traditional
-        car test drive into a fully digital experience. Customers can browse cars,
-        verify their National ID using <mark>OCR</mark>, and book a test drive online.</p>
-        <p>It replaces paper forms, manual ID checks, and phone calls with one fast
-        connected system for customers and dealerships.</p>
-        <p>
-            <button type="button" class="btn" onclick="largerText()">Larger text</button>
-            <button type="button" class="btn gray" onclick="normalText()">Normal text</button>
-        </p>
-    </article>
+    
+        <article class="card" id="about">
+            <h2>About The Project</h2>
 
-    <section class="card" id="features">
-        <h2>Key Features</h2>
-        <ul class="feature">
-            <li>Real-time vehicle availability</li>
-            <li>Automated National ID verification</li>
-            <li>Secure Tamm authorization</li>
-            <li>Contactless key pickup using Smart Lockers</li>
-            <li>Bilingual interface (English &amp; Arabic)</li>
-        </ul>
-    </section>
+            <p id="aboutText">
+                <strong>OctoDrives</strong> is a web platform
+                designed to simplify the car test-drive booking
+                process. Users can explore vehicle categories,
+                create accounts and manage test-drive bookings online.
+            </p>
+
+            <p>
+                The website provides an organized alternative
+                to traditional phone-based booking and paper forms.
+            </p>
+
+            <p>
+                <button type="button" class="btn"
+                        onclick="largerText()">
+                    Larger text
+                </button>
+
+                <button type="button" class="btn gray"
+                        onclick="normalText()">
+                    Normal text
+                </button>
+            </p>
+        </article>
+
+        <section class="card" id="features">
+            <h2>Key Features</h2>
+
+            <ul class="feature">
+                <li>Interactive vehicle browsing</li>
+                <li>User registration and login</li>
+                <li>Online test-drive booking management</li>
+                <li>Search, edit and delete booking records</li>
+                <li>Authorized access to booking operations</li>
+            </ul>
+        </section>
 
     <section class="card" id="slots">
-        <h2>Available Test-Drive Times</h2>
+            <h2>Example Test-Drive Times</h2>
+            <p>Illustrative time slots for demonstration purposes.</p>
         <ul class="feature">
             <script>
                 for (var h = 9; h <= 17; h = h + 2) {
@@ -232,36 +251,81 @@
         </ul>
     </section>
 
-    <section class="card" id="compare">
-        <h2>Why OctoDrives?</h2>
-        <table>
-            <caption>Comparison of Test-Drive Methods</caption>
-            <thead>
-                <tr><th>Feature</th><th>Traditional</th><th>OctoDrives</th></tr>
-            </thead>
-            <tbody>
-                <tr><td>Booking</td><td>Phone call</td><td>Online in seconds</td></tr>
-                <tr class="alt"><td>ID Verification</td><td>Manual</td><td>Automated OCR</td></tr>
-                <tr><td>Authorization</td><td>Paperwork</td><td>Tamm integration</td></tr>
-                <tr class="alt"><td>Key Pickup</td><td>Reception</td><td>Smart Locker</td></tr>
-            </tbody>
-            <tfoot>
-                <tr><td colspan="2">Time Saved</td><td>Up to 60 minutes</td></tr>
-            </tfoot>
-        </table>
-    </section>
+        <section class="card" id="compare">
+            <h2>Why OctoDrives?</h2>
 
-    <section class="card" id="how">
-        <h2>How It Works</h2>
-        <ol>
-            <li>Create an account or log in.</li>
-            <li>Pick a branch and a vehicle.</li>
-            <li>Upload your National ID.</li>
-            <li>Confirm the booking and get a code.</li>
-            <li>Pick the key from the Smart Locker and drive.</li>
-        </ol>
-        <p style="text-align:center;"><a href="/Home/Signup" class="btn">Get Started</a></p>
-    </section>
+            <table>
+                <caption>Comparison of Test-Drive Methods</caption>
+
+                <thead>
+                    <tr>
+                        <th>Feature</th>
+                        <th>Traditional</th>
+                        <th>OctoDrives</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Booking</td>
+                        <td>Phone call</td>
+                        <td>Online form</td>
+                    </tr>
+
+                    <tr class="alt">
+                        <td>Record Storage</td>
+                        <td>Paper records</td>
+                        <td>Digital database</td>
+                    </tr>
+
+                    <tr>
+                        <td>Booking Changes</td>
+                        <td>Manual requests</td>
+                        <td>Online editing</td>
+                    </tr>
+
+                    <tr class="alt">
+                        <td>Finding Bookings</td>
+                        <td>Manual lookup</td>
+                        <td>Online search</td>
+                    </tr>
+                </tbody>
+
+                <tfoot>
+                    <tr>
+                        <td colspan="2">Booking Management</td>
+                        <td>Digital</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </section>
+
+        <section class="card" id="how">
+            <h2>How It Works</h2>
+
+            <ol>
+                <li>Create an account or log in.</li>
+                <li>Explore the available vehicle categories.</li>
+                <li>Open the Bookings page.</li>
+                <li>Enter your booking information.</li>
+                <li>Manage your booking through the website.</li>
+            </ol>
+
+            <p style="text-align:center;">
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <a href="/Bookings/Create" class="btn">
+                        Book a Test Drive
+                    </a>
+                }
+                else
+                {
+                    <a href="/Home/Signup" class="btn">
+                        Get Started
+                    </a>
+                }
+            </p>
+        </section>
 
 </div>
 
