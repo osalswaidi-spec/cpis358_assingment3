@@ -1,4 +1,8 @@
-﻿namespace OctoDrivesWeg.Models
+﻿
+
+using System.ComponentModel.DataAnnotations;
+
+namespace OctoDrivesWeg.Models
 {
     public class Booking
     {
@@ -11,6 +15,8 @@
 
         public string Vehicle { get; set; }
 
+        [DataType(DataType.Date)]
+        [DisplayFormat(DataFormatString = "{0:yyyy-MM-dd}", ApplyFormatInEditMode = true)]
         public DateTime BookingDate { get; set; }
     }
 }

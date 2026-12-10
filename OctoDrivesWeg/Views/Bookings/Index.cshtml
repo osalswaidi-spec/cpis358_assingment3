@@ -47,7 +47,7 @@
                 @Html.DisplayFor(modelItem => item.Vehicle)
             </td>
             <td>
-                @Html.DisplayFor(modelItem => item.BookingDate)
+                    @item.BookingDate.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture)
             </td>
             <td>
                 <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
