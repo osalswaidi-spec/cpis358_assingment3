@@ -7,9 +7,11 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using OctoDrivesWeg.Data;
 using OctoDrivesWeg.Models;
+using Microsoft.AspNetCore.Authorization;
 
 namespace OctoDrivesWeg.Controllers
 {
+    [Authorize]
     public class BookingsController : Controller
     {
         private readonly OctoDrivesContext _context;

@@ -41,30 +41,33 @@ namespace OctoDrivesWeg.Controllers
             HttpContext.Session.SetString(key, value);
         }
 
-        public IActionResult Index()
+        private void UpdateUserState()
         {
             if (HttpContext.Session.GetString("id") == null)
             {
                 SetSession("id", Guid.NewGuid().ToString());
             }
 
+            string username = "Guest";
+
             if (User.Identity?.IsAuthenticated == true)
             {
-                string username = User.Identity.Name ?? "Guest";
+                username = User.Identity.Name ?? "Guest";
+            }
 
-                SetSession("username", username);
-                SetCookies("VisitorName", username);
-            }
-            else
-            {
-                SetSession("username", "Guest");
-                SetCookies("VisitorName", "Guest");
-            }
+            SetSession("username", username);
+            SetCookies("VisitorName", username);
 
             string browser =
                 Request.Headers["User-Agent"].ToString();
 
+
             SetCookies("BrowserInfo", browser);
+        }
+
+        public IActionResult Index()
+        {
+            UpdateUserState();
 
             return View();
         }
@@ -129,6 +132,12 @@ namespace OctoDrivesWeg.Controllers
 
             ViewBag.sessionUserName =
                 HttpContext.Session.GetString("username");
+
+            ViewBag.visitorName =
+        HttpContext.Session.GetString("username");
+
+            ViewBag.browserInfo =
+                Request.Headers["User-Agent"].ToString();
 
             return View();
         }
