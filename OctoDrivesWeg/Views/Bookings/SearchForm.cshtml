@@ -1,22 +1,51 @@
- <h4>Search for a Booking</h4>
+
+@{
+    ViewData["Title"] = "Search Bookings";
+}
+
+<h1>Search Bookings</h1>
+
+<p>Find a booking using the customer's name.</p>
+
 <hr />
 
 <div class="row">
-    <div class="col-md-4">
-        <form asp-action="ShowSearchFormResult" method="post">
+
+    <div class="col-md-8">
+
+        <form asp-action="ShowSearchFormResult"
+              method="post">
+
             <div class="form-group">
-                <label for="SearchBooking" class="control-label">
+
+                <label for="SearchBooking"
+                       class="control-label">
                     Customer Name
                 </label>
-                <input name="SearchBooking" class="form-control" required />
+
+                <input type="text"
+                       id="SearchBooking"
+                       name="SearchBooking"
+                       class="form-control"
+                       placeholder="Enter customer name"
+                       required />
+
             </div>
+
             <div class="form-group">
-                <input type="submit" value="Search" class="btn btn-primary" />
+
+                <input type="submit"
+                       value="Search"
+                       class="btn btn-primary" />
+
             </div>
+
         </form>
+
     </div>
+
 </div>
 
 <div>
-    <a asp-action="Index">Back to List</a>
+    <a asp-action="Index">Back to Bookings</a>
 </div>

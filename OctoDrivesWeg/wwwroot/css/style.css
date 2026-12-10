@@ -231,3 +231,133 @@ footer a { color: #ef9a9a; text-decoration: none; }
     body { background-color: white; font-family: "Times New Roman", times, serif; }
     header, nav, footer { display: none; }
 }
+
+header {
+    height: auto;
+    min-height: 30px;
+    overflow: hidden;
+}
+
+.header-links {
+    overflow-wrap: break-word;
+}
+
+.header-links span {
+    color: #333;
+    font-size: 13px;
+    margin-right: 8px;
+}
+
+.header-links form {
+    background-color: transparent;
+    width: auto;
+    margin: 0;
+    padding: 0;
+    border: none;
+    box-shadow: none;
+}
+
+.header-links .btn {
+    margin: 0;
+    padding: 5px 12px;
+    font-size: 13px;
+}
+
+nav {
+    height: auto;
+    padding-left: 10%;
+}
+
+nav > ul > li {
+    float: none;
+    display: inline-block;
+    vertical-align: top;
+}
+
+nav ul li:focus-within ul {
+    display: block;
+}
+
+#carImg,
+#team img {
+    max-width: 100%;
+    height: auto;
+}
+
+#compare {
+    overflow-x: auto;
+}
+
+.btn:hover {
+    background-color: #8e0000;
+    color: white;
+}
+
+.gray:hover {
+    background-color: #555;
+}
+
+
+@media screen and (max-width: 768px) {
+
+    .container {
+        width: 94%;
+        margin-left: 3%;
+    }
+
+    header {
+        text-align: center;
+    }
+
+    .header-links {
+        float: none;
+        margin-top: 10px;
+    }
+
+    nav {
+        padding-left: 0;
+        text-align: center;
+    }
+
+    nav > ul > li {
+        width: 48%;
+    }
+
+    nav ul li ul,
+    nav ul li:hover ul,
+    nav ul li:focus-within ul {
+        display: none;
+    }
+
+    .card {
+        padding: 12px;
+    }
+
+    form {
+        width: auto;
+        margin-left: 0;
+        margin-right: 0;
+        padding: 15px;
+    }
+
+    .field {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .banner-text {
+        font-size: 16px;
+        left: 10px;
+        right: 10px;
+    }
+
+    .page-links a {
+        display: inline-block;
+        margin-bottom: 6px;
+    }
+
+    figure {
+        margin-left: 0;
+        margin-right: 0;
+    }
+}
