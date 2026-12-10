@@ -14,9 +14,27 @@
 <header>
     <div class="logo">OctoDrives</div>
     <div class="header-links">
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <span>Welcome, @User.Identity.Name</span>
+
+        <form method="post"
+              action="/Home/Logout"
+              style="display:inline;">
+
+            @Html.AntiForgeryToken()
+
+            <button type="submit" class="btn">
+                Logout
+            </button>
+        </form>
+    }
+    else
+    {
         <a href="/Home/Login">Login</a>
         <a href="/Home/Signup">Sign Up</a>
-    </div>
+    }
+</div>
 </header>
 
 <nav>

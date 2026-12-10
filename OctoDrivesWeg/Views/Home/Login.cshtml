@@ -15,9 +15,27 @@
 <header>
     <div class="logo">OctoDrives</div>
     <div class="header-links">
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <span>Welcome, @User.Identity.Name</span>
+
+        <form method="post"
+              action="/Home/Logout"
+              style="display:inline;">
+
+            @Html.AntiForgeryToken()
+
+            <button type="submit" class="btn">
+                Logout
+            </button>
+        </form>
+    }
+    else
+    {
         <a href="/Home/Login">Login</a>
         <a href="/Home/Signup">Sign Up</a>
-    </div>
+    }
+</div>
 </header>
 
 <nav>
@@ -60,8 +78,16 @@
 
     <h2 style="text-align:center;">Welcome Back</h2>
     <p style="text-align:center;">Log in to manage your test-drive bookings.</p>
+    @if (ViewBag.Error != null)
+{
+    <p style="color:red; text-align:center;">
+        @ViewBag.Error
+    </p>
+}
 
     <form name="loginForm" method="post" action="/Home/ProcessLogin">
+        @Html.AntiForgeryToken()
+
         <p>
             <label for="email">Email Address</label>
             <input type="email" id="email" name="email" class="field"
@@ -74,7 +100,7 @@
         </p>
         <p>
             <input type="checkbox" id="remember" name="remember" checked>
-            <label for="remember" style="display:inline;">Remember me</label>
+            <label for="remember" style="display:inline;">Remember my email</label>
         </p>
         <p>
             <input type="button" value="Login" class="btn" onclick="validateLogin()">
