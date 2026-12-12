@@ -127,6 +127,8 @@ namespace OctoDrivesWeg.Controllers
 
         public IActionResult Account()
         {
+            UpdateUserState();
+
             ViewBag.sessionId =
                 HttpContext.Session.GetString("id");
 
